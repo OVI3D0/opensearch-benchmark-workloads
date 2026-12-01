@@ -245,7 +245,7 @@
   "method": "POST",
   "path": "/_plugins/_ppl",
   "body": {
-    "query": "source={{ spans_index | default('otel-v1-apm-span-*') }}{{ spans_since | safe }} | where traceId = '{{ trace_id | default('00000000000000000000000000000000') }}' | sort startTime | fields spanId, parentSpanId, serviceName, name, kind, startTime, durationInNanos, `status.code`"
+    "query": "source={{ spans_index | default('otel-v1-apm-span-*') }}{{ spans_since | safe }} | where traceId = '{{ span_trace_id | default(trace_id | default('00000000000000000000000000000000')) }}' | sort startTime | fields spanId, parentSpanId, serviceName, name, kind, startTime, durationInNanos, `status.code`"
   }
 },
 {
