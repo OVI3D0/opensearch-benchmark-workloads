@@ -5,6 +5,12 @@
       "ingest-percentage": {{ingest_percentage | default(100)}}
     },
     {
+      "name": "flush-index",
+      "operation-type": "raw-request",
+      "path": "/{{ index_name | default('big5') }}/_flush",
+      "method": "POST"
+    },
+    {
       "name": "match-all",
       "operation-type": "search",
       "index": "{{index_name | default('big5')}}",

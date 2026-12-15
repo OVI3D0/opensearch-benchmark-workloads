@@ -91,4 +91,33 @@
       "clients": {{ search_clients | default(100) | tojson }}
     }
   ]
+},
+{
+  "name": "big5-ingest",
+  "description": "Ingest only: delete/create index, bulk-index the corpus, flush. No queries. Pass parquet_enabled_index=true for the Mustang composite (parquet) index; the default is a plain Lucene index.",
+  "default": false,
+  "schedule": [
+    {% with default_index_settings={}, index_name="big5" %}
+    {{ benchmark.collect(parts="../../common_operations/delete_index.json") }},
+    {{ benchmark.collect(parts="../../common_operations/create_index.json") }},
+    {{ benchmark.collect(parts="../../common_operations/check_cluster_health.json") }},
+    {{ benchmark.collect(parts="../../common_operations/index_append.json") }},
+    {% endwith %}
+    {
+      "operation": "flush-index",
+      "warmup-iterations": {{ flush_index_warmup_iterations or warmup_iterations | default(1) | tojson }},
+      "iterations": {{ flush_index_iterations or test_iterations | default(1) | tojson }},
+      "target-throughput": {{ flush_index_target_throughput or target_throughput | default(1) | tojson }},
+      "clients": {{ flush_index_clients or search_clients | default(1) }}
+    }
+  ]
+},
+{
+  "name": "big5-ppl",
+  "description": "Queries only: the 46 PPL queries (ppl schedule, then the histogram ones) against an already-indexed big5 index.",
+  "default": false,
+  "schedule": [
+    {{ benchmark.collect(parts="ppl/ppl-schedule.json") }},
+    {{ benchmark.collect(parts="ppl/ppl-schedule-histogram-only.json") }}
+  ]
 }
