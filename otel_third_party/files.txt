@@ -1,0 +1,10 @@
+logs/part-000098.ndjson.bz2
+logs/part-000099.ndjson.bz2
+logs/part-000100.ndjson.bz2
+spans/part-000098.ndjson.bz2
+spans/part-000099.ndjson.bz2
+logs/part-000098-1k.ndjson.bz2
+logs/part-000099-1k.ndjson.bz2
+logs/part-000100-1k.ndjson.bz2
+spans/part-000098-1k.ndjson.bz2
+spans/part-000099-1k.ndjson.bz2

@@ -1,0 +1,315 @@
+{
+  "operation": "q00-100-timestamps-in-a-window",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q01-checkout-spans-in-the-last-10",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q02-tail-newest-100-warn-logs-of",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q03-any-10-logs-in-the-window",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q04-all-logs-of-one-trace",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q05-slowest-100-requests-of-an-endpoint",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q06-newest-1-000-logs-all-fields",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q07-errors-by-service-last-hour",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q08-top-20-pods-by-error-log",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q09-biggest-traces",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q10-log-rate-per-pod-of-one",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q11-error-timeline-of-one-service-1",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q12-log-volume-by-service-6-hour",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q13-apdex-per-service-last-hour",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q14-error-rate-by-service-version-for",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q15-severity-class-per-service-per-day",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q16-daily-request-count-and-mean-duration",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q17-total-and-error-log-count-over",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q18-distinct-pods-in-the-window",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q19-p50-p95-p99-duration-by-service",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q20-distinct-traces-per-service-last-hour",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q21-red-per-service-server-spans-15",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q22-distinct-pods-with-errors-per-service",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q23-daily-distinct-traces-over-7-days",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q24-hourly-p99-of-one-endpoint-over",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q25-error-rate-per-namespace-error-test",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q26-count-of-a-full-text-term",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q27-newest-100-logs-with-a-common",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q28-newest-100-logs-matching-a-phrase",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q29-full-text-term-in-one-service",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q30-wildcard-like-match-on-body-count",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q31-regular-expression-on-body-count-last",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q32-newest-100-logs-with-an-ilike",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q44-count-of-logs-containing-every-one",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q33-error-logs-with-the-first-word",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q34-error-logs-grouped-by-first-word",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q35-access-log-status-per-minute-in",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q36-count-by-log-level-parsed-from",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q37-log-patterns-for-a-service",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q38-envoy-latency-parse",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q39-one-error-log-per-pod-any",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q40-busiest-pods-above-1-000-logs",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q41-slow-operations-eventstats",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q42-service-dependency-call-counts-child-to",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+},
+{
+  "operation": "q43-error-logs-inside-checkout-requests-by",
+  "warmup-iterations": 1,
+  "iterations": 1,
+  "target-throughput": 1,
+  "clients": 1
+}

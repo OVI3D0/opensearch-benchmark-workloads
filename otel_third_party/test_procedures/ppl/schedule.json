@@ -1,0 +1,315 @@
+{
+  "operation": "q00-100-timestamps-in-a-window",
+  "warmup-iterations": {{ q00_100_timestamps_in_a_window_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q00_100_timestamps_in_a_window_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q00_100_timestamps_in_a_window_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q00_100_timestamps_in_a_window_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q01-checkout-spans-in-the-last-10",
+  "warmup-iterations": {{ q01_checkout_spans_in_the_last_10_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q01_checkout_spans_in_the_last_10_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q01_checkout_spans_in_the_last_10_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q01_checkout_spans_in_the_last_10_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q02-tail-newest-100-warn-logs-of",
+  "warmup-iterations": {{ q02_tail_newest_100_warn_logs_of_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q02_tail_newest_100_warn_logs_of_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q02_tail_newest_100_warn_logs_of_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q02_tail_newest_100_warn_logs_of_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q03-any-10-logs-in-the-window",
+  "warmup-iterations": {{ q03_any_10_logs_in_the_window_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q03_any_10_logs_in_the_window_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q03_any_10_logs_in_the_window_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q03_any_10_logs_in_the_window_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q04-all-logs-of-one-trace",
+  "warmup-iterations": {{ q04_all_logs_of_one_trace_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q04_all_logs_of_one_trace_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q04_all_logs_of_one_trace_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q04_all_logs_of_one_trace_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q05-slowest-100-requests-of-an-endpoint",
+  "warmup-iterations": {{ q05_slowest_100_requests_of_an_endpoint_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q05_slowest_100_requests_of_an_endpoint_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q05_slowest_100_requests_of_an_endpoint_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q05_slowest_100_requests_of_an_endpoint_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q06-newest-1-000-logs-all-fields",
+  "warmup-iterations": {{ q06_newest_1_000_logs_all_fields_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q06_newest_1_000_logs_all_fields_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q06_newest_1_000_logs_all_fields_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q06_newest_1_000_logs_all_fields_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q07-errors-by-service-last-hour",
+  "warmup-iterations": {{ q07_errors_by_service_last_hour_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q07_errors_by_service_last_hour_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q07_errors_by_service_last_hour_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q07_errors_by_service_last_hour_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q08-top-20-pods-by-error-log",
+  "warmup-iterations": {{ q08_top_20_pods_by_error_log_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q08_top_20_pods_by_error_log_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q08_top_20_pods_by_error_log_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q08_top_20_pods_by_error_log_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q09-biggest-traces",
+  "warmup-iterations": {{ q09_biggest_traces_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q09_biggest_traces_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q09_biggest_traces_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q09_biggest_traces_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q10-log-rate-per-pod-of-one",
+  "warmup-iterations": {{ q10_log_rate_per_pod_of_one_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q10_log_rate_per_pod_of_one_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q10_log_rate_per_pod_of_one_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q10_log_rate_per_pod_of_one_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q11-error-timeline-of-one-service-1",
+  "warmup-iterations": {{ q11_error_timeline_of_one_service_1_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q11_error_timeline_of_one_service_1_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q11_error_timeline_of_one_service_1_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q11_error_timeline_of_one_service_1_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q12-log-volume-by-service-6-hour",
+  "warmup-iterations": {{ q12_log_volume_by_service_6_hour_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q12_log_volume_by_service_6_hour_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q12_log_volume_by_service_6_hour_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q12_log_volume_by_service_6_hour_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q13-apdex-per-service-last-hour",
+  "warmup-iterations": {{ q13_apdex_per_service_last_hour_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q13_apdex_per_service_last_hour_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q13_apdex_per_service_last_hour_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q13_apdex_per_service_last_hour_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q14-error-rate-by-service-version-for",
+  "warmup-iterations": {{ q14_error_rate_by_service_version_for_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q14_error_rate_by_service_version_for_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q14_error_rate_by_service_version_for_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q14_error_rate_by_service_version_for_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q15-severity-class-per-service-per-day",
+  "warmup-iterations": {{ q15_severity_class_per_service_per_day_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q15_severity_class_per_service_per_day_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q15_severity_class_per_service_per_day_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q15_severity_class_per_service_per_day_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q16-daily-request-count-and-mean-duration",
+  "warmup-iterations": {{ q16_daily_request_count_and_mean_duration_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q16_daily_request_count_and_mean_duration_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q16_daily_request_count_and_mean_duration_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q16_daily_request_count_and_mean_duration_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q17-total-and-error-log-count-over",
+  "warmup-iterations": {{ q17_total_and_error_log_count_over_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q17_total_and_error_log_count_over_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q17_total_and_error_log_count_over_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q17_total_and_error_log_count_over_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q18-distinct-pods-in-the-window",
+  "warmup-iterations": {{ q18_distinct_pods_in_the_window_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q18_distinct_pods_in_the_window_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q18_distinct_pods_in_the_window_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q18_distinct_pods_in_the_window_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q19-p50-p95-p99-duration-by-service",
+  "warmup-iterations": {{ q19_p50_p95_p99_duration_by_service_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q19_p50_p95_p99_duration_by_service_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q19_p50_p95_p99_duration_by_service_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q19_p50_p95_p99_duration_by_service_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q20-distinct-traces-per-service-last-hour",
+  "warmup-iterations": {{ q20_distinct_traces_per_service_last_hour_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q20_distinct_traces_per_service_last_hour_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q20_distinct_traces_per_service_last_hour_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q20_distinct_traces_per_service_last_hour_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q21-red-per-service-server-spans-15",
+  "warmup-iterations": {{ q21_red_per_service_server_spans_15_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q21_red_per_service_server_spans_15_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q21_red_per_service_server_spans_15_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q21_red_per_service_server_spans_15_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q22-distinct-pods-with-errors-per-service",
+  "warmup-iterations": {{ q22_distinct_pods_with_errors_per_service_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q22_distinct_pods_with_errors_per_service_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q22_distinct_pods_with_errors_per_service_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q22_distinct_pods_with_errors_per_service_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q23-daily-distinct-traces-over-7-days",
+  "warmup-iterations": {{ q23_daily_distinct_traces_over_7_days_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q23_daily_distinct_traces_over_7_days_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q23_daily_distinct_traces_over_7_days_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q23_daily_distinct_traces_over_7_days_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q24-hourly-p99-of-one-endpoint-over",
+  "warmup-iterations": {{ q24_hourly_p99_of_one_endpoint_over_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q24_hourly_p99_of_one_endpoint_over_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q24_hourly_p99_of_one_endpoint_over_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q24_hourly_p99_of_one_endpoint_over_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q25-error-rate-per-namespace-error-test",
+  "warmup-iterations": {{ q25_error_rate_per_namespace_error_test_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q25_error_rate_per_namespace_error_test_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q25_error_rate_per_namespace_error_test_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q25_error_rate_per_namespace_error_test_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q26-count-of-a-full-text-term",
+  "warmup-iterations": {{ q26_count_of_a_full_text_term_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q26_count_of_a_full_text_term_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q26_count_of_a_full_text_term_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q26_count_of_a_full_text_term_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q27-newest-100-logs-with-a-common",
+  "warmup-iterations": {{ q27_newest_100_logs_with_a_common_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q27_newest_100_logs_with_a_common_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q27_newest_100_logs_with_a_common_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q27_newest_100_logs_with_a_common_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q28-newest-100-logs-matching-a-phrase",
+  "warmup-iterations": {{ q28_newest_100_logs_matching_a_phrase_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q28_newest_100_logs_matching_a_phrase_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q28_newest_100_logs_matching_a_phrase_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q28_newest_100_logs_matching_a_phrase_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q29-full-text-term-in-one-service",
+  "warmup-iterations": {{ q29_full_text_term_in_one_service_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q29_full_text_term_in_one_service_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q29_full_text_term_in_one_service_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q29_full_text_term_in_one_service_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q30-wildcard-like-match-on-body-count",
+  "warmup-iterations": {{ q30_wildcard_like_match_on_body_count_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q30_wildcard_like_match_on_body_count_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q30_wildcard_like_match_on_body_count_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q30_wildcard_like_match_on_body_count_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q31-regular-expression-on-body-count-last",
+  "warmup-iterations": {{ q31_regular_expression_on_body_count_last_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q31_regular_expression_on_body_count_last_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q31_regular_expression_on_body_count_last_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q31_regular_expression_on_body_count_last_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q32-newest-100-logs-with-an-ilike",
+  "warmup-iterations": {{ q32_newest_100_logs_with_an_ilike_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q32_newest_100_logs_with_an_ilike_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q32_newest_100_logs_with_an_ilike_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q32_newest_100_logs_with_an_ilike_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q44-count-of-logs-containing-every-one",
+  "warmup-iterations": {{ q44_count_of_logs_containing_every_one_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q44_count_of_logs_containing_every_one_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q44_count_of_logs_containing_every_one_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q44_count_of_logs_containing_every_one_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q33-error-logs-with-the-first-word",
+  "warmup-iterations": {{ q33_error_logs_with_the_first_word_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q33_error_logs_with_the_first_word_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q33_error_logs_with_the_first_word_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q33_error_logs_with_the_first_word_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q34-error-logs-grouped-by-first-word",
+  "warmup-iterations": {{ q34_error_logs_grouped_by_first_word_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q34_error_logs_grouped_by_first_word_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q34_error_logs_grouped_by_first_word_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q34_error_logs_grouped_by_first_word_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q35-access-log-status-per-minute-in",
+  "warmup-iterations": {{ q35_access_log_status_per_minute_in_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q35_access_log_status_per_minute_in_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q35_access_log_status_per_minute_in_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q35_access_log_status_per_minute_in_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q36-count-by-log-level-parsed-from",
+  "warmup-iterations": {{ q36_count_by_log_level_parsed_from_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q36_count_by_log_level_parsed_from_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q36_count_by_log_level_parsed_from_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q36_count_by_log_level_parsed_from_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q37-log-patterns-for-a-service",
+  "warmup-iterations": {{ q37_log_patterns_for_a_service_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q37_log_patterns_for_a_service_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q37_log_patterns_for_a_service_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q37_log_patterns_for_a_service_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q38-envoy-latency-parse",
+  "warmup-iterations": {{ q38_envoy_latency_parse_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q38_envoy_latency_parse_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q38_envoy_latency_parse_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q38_envoy_latency_parse_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q39-one-error-log-per-pod-any",
+  "warmup-iterations": {{ q39_one_error_log_per_pod_any_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q39_one_error_log_per_pod_any_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q39_one_error_log_per_pod_any_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q39_one_error_log_per_pod_any_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q40-busiest-pods-above-1-000-logs",
+  "warmup-iterations": {{ q40_busiest_pods_above_1_000_logs_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q40_busiest_pods_above_1_000_logs_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q40_busiest_pods_above_1_000_logs_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q40_busiest_pods_above_1_000_logs_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q41-slow-operations-eventstats",
+  "warmup-iterations": {{ q41_slow_operations_eventstats_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q41_slow_operations_eventstats_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q41_slow_operations_eventstats_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q41_slow_operations_eventstats_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q42-service-dependency-call-counts-child-to",
+  "warmup-iterations": {{ q42_service_dependency_call_counts_child_to_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q42_service_dependency_call_counts_child_to_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q42_service_dependency_call_counts_child_to_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q42_service_dependency_call_counts_child_to_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q43-error-logs-inside-checkout-requests-by",
+  "warmup-iterations": {{ q43_error_logs_inside_checkout_requests_by_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q43_error_logs_inside_checkout_requests_by_iterations or test_iterations | default(10) | tojson }},
+  "target-throughput": {{ q43_error_logs_inside_checkout_requests_by_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q43_error_logs_inside_checkout_requests_by_clients or search_clients | default(1) }}
+}
