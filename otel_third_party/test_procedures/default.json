@@ -1,0 +1,50 @@
+    {
+      "name": "otel-third-party",
+      "description": "Indexes the logs and spans indices and runs the 45 PPL queries",
+      "default": true,
+      "schedule": [
+        {% with default_index_settings={}, index_name=(logs_index | default('otel_third_party_logs')) ~ ',' ~ (spans_index | default('otel_third_party_spans')) %}
+        {{ benchmark.collect(parts="../../common_operations/workload_setup.json") }},
+        {% endwith %}
+        {{ benchmark.collect(parts="ppl/schedule.json") }}
+      ]
+    },
+    {
+      "name": "otel-third-party-test",
+      "description": "Lightweight check of the workload: setup plus one iteration of each PPL query",
+      "default": false,
+      "schedule": [
+        {% with default_index_settings={}, index_name=(logs_index | default('otel_third_party_logs')) ~ ',' ~ (spans_index | default('otel_third_party_spans')) %}
+        {{ benchmark.collect(parts="../../common_operations/workload_setup.json") }},
+        {% endwith %}
+        {{ benchmark.collect(parts="ppl/test-schedule.json") }}
+      ]
+    },
+    {
+      "name": "otel-third-party-ingest",
+      "description": "Ingest only: delete/create the indices, bulk-index the corpus, flush. No queries.",
+      "default": false,
+      "schedule": [
+        {% with default_index_settings={}, index_name=(logs_index | default('otel_third_party_logs')) ~ ',' ~ (spans_index | default('otel_third_party_spans')) %}
+        {{ benchmark.collect(parts="../../common_operations/delete_index.json") }},
+        {{ benchmark.collect(parts="../../common_operations/create_index.json") }},
+        {{ benchmark.collect(parts="../../common_operations/check_cluster_health.json") }},
+        {{ benchmark.collect(parts="../../common_operations/index_append.json") }},
+        {% endwith %}
+        {
+          "operation": "flush-index",
+          "warmup-iterations": 0,
+          "iterations": 1,
+          "target-throughput": 1,
+          "clients": 1
+        }
+      ]
+    },
+    {
+      "name": "otel-third-party-ppl",
+      "description": "Queries only: the 45 PPL queries against already-indexed logs and spans.",
+      "default": false,
+      "schedule": [
+        {{ benchmark.collect(parts="ppl/schedule.json") }}
+      ]
+    }

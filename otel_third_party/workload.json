@@ -1,0 +1,53 @@
+{% import "benchmark.helpers" as benchmark with context %}
+{% set base_url = corpus_base_url | default('https://dbyiw3u3rf9yr.cloudfront.net/corpora/otel_3p_workload/ndjson_compressed') %}
+{% set log_parts = range(101) if full_corpus else range(98, 101) %}
+{% set span_parts = range(100) if full_corpus else range(98, 100) %}
+
+{
+  "version": 2,
+  "description": "Synthetic OpenTelemetry logs and spans (100M each), 45 PPL queries",
+  "indices": [
+    {
+      "name": "{{ logs_index | default('otel_third_party_logs') }}",
+      "body": "index/logs.json"
+    },
+    {
+      "name": "{{ spans_index | default('otel_third_party_spans') }}",
+      "body": "index/spans.json"
+    }
+  ],
+  "corpora": [
+    {
+      "name": "otel_third_party_logs",
+      "base-url": "{{ base_url }}/logs",
+      "documents": [
+        {% for p in log_parts %}
+        {
+          "source-file": "part-{{ '%06d' | format(p) }}.ndjson.bz2",
+          "target-index": "{{ logs_index | default('otel_third_party_logs') }}",
+          "document-count": {{ 116080 if p == 100 else 1000000 }}
+        }{% if not loop.last %},{% endif %}
+        {% endfor %}
+      ]
+    },
+    {
+      "name": "otel_third_party_spans",
+      "base-url": "{{ base_url }}/spans",
+      "documents": [
+        {% for p in span_parts %}
+        {
+          "source-file": "part-{{ '%06d' | format(p) }}.ndjson.bz2",
+          "target-index": "{{ spans_index | default('otel_third_party_spans') }}",
+          "document-count": {{ 969540 if p == 99 else 1000000 }}
+        }{% if not loop.last %},{% endif %}
+        {% endfor %}
+      ]
+    }
+  ],
+  "operations": [
+    {{ benchmark.collect(parts="operations/*.json") }}
+  ],
+  "test_procedures": [
+    {{ benchmark.collect(parts="test_procedures/*.json") }}
+  ]
+}

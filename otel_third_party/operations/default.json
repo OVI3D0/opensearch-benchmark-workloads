@@ -1,0 +1,417 @@
+{
+  "name": "index-append",
+  "operation-type": "bulk",
+  "bulk-size": {{ bulk_size | default(5000) }},
+  "ingest-percentage": {{ ingest_percentage | default(100) }}
+},
+{
+  "name": "flush-index",
+  "operation-type": "raw-request",
+  "path": "/{{ logs_index | default('otel_third_party_logs') }},{{ spans_index | default('otel_third_party_spans') }}/_flush",
+  "method": "POST"
+},
+{
+  "name": "q00-100-timestamps-in-a-window",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source = {{ logs_index | default('otel_third_party_logs') }} | where `@timestamp` >= '2026-01-07 14:00:00' and `@timestamp` < '2026-01-08 00:00:00' | head 100 | fields `@timestamp`"
+  }
+},
+{
+  "name": "q01-checkout-spans-in-the-last-10",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source = {{ spans_index | default('otel_third_party_spans') }} | where service_name = 'checkout' and timestamp >= '2026-01-07 23:50:00' and timestamp < '2026-01-08 00:00:00' | stats count() as cnt"
+  }
+},
+{
+  "name": "q02-tail-newest-100-warn-logs-of",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source={{ logs_index | default('otel_third_party_logs') }} | where resource.attributes.`service.name` = 'frontend' and severity.number >= 13 and `@timestamp` >= '2026-01-07 23:45:00' and `@timestamp` < '2026-01-08 00:00:00' | sort - `@timestamp` | head 100 | fields `@timestamp`, severity.text, body, traceId"
+  }
+},
+{
+  "name": "q03-any-10-logs-in-the-window",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source = {{ logs_index | default('otel_third_party_logs') }} | where `@timestamp` >= '2026-01-07 23:45:00' and `@timestamp` <= '2026-01-08 00:00:00' | head 10"
+  }
+},
+{
+  "name": "q04-all-logs-of-one-trace",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source={{ logs_index | default('otel_third_party_logs') }} | where `@timestamp` >= '2026-01-07 00:00:00' and `@timestamp` < '2026-01-08 00:00:00' and traceId = 'd67a0afd3b44bb00ee26ceaaedfd5d31' | sort `@timestamp` | head 100 | fields `@timestamp`, resource.attributes.`service.name`, spanId, severity.text, body"
+  }
+},
+{
+  "name": "q05-slowest-100-requests-of-an-endpoint",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source={{ spans_index | default('otel_third_party_spans') }} | where service_name = 'frontend' and span_kind = 'Server' and span_attributes.`http.route` = '/api/checkout' and timestamp >= '2026-01-07 00:00:00' and timestamp < '2026-01-08 00:00:00' | sort - duration_ns | head 100 | fields timestamp, trace_id, duration_ns, status_code"
+  }
+},
+{
+  "name": "q06-newest-1-000-logs-all-fields",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source={{ logs_index | default('otel_third_party_logs') }} | where `@timestamp` >= '2026-01-01 00:00:00' and `@timestamp` < '2026-01-08 00:00:00' | sort - `@timestamp` | head 1000"
+  }
+},
+{
+  "name": "q07-errors-by-service-last-hour",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source={{ logs_index | default('otel_third_party_logs') }} | where `@timestamp` >= '2026-01-07 23:00:00' and `@timestamp` < '2026-01-08 00:00:00' and severity.number >= 17 | eval `resource.attributes.service.name` = resource.attributes.`service.name` | stats count() as errors by `resource.attributes.service.name` | sort - errors, `resource.attributes.service.name`"
+  }
+},
+{
+  "name": "q08-top-20-pods-by-error-log",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source={{ logs_index | default('otel_third_party_logs') }} | where severity.number >= 17 and `@timestamp` >= '2026-01-01 00:00:00' and `@timestamp` < '2026-01-08 00:00:00' | eval `resource.attributes.k8s.pod.name` = resource.attributes.`k8s.pod.name` | stats count() as n by `resource.attributes.k8s.pod.name` | sort - n, `resource.attributes.k8s.pod.name` | head 20"
+  }
+},
+{
+  "name": "q09-biggest-traces",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source = {{ spans_index | default('otel_third_party_spans') }} | where timestamp >= '2026-01-01 00:00:00' and timestamp < '2026-01-08 00:00:00' | stats count() as span_count by trace_id | sort - span_count, trace_id | head 20"
+  }
+},
+{
+  "name": "q10-log-rate-per-pod-of-one",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source={{ logs_index | default('otel_third_party_logs') }} | where resource.attributes.`service.name` = 'cart' and `@timestamp` >= '2026-01-07 23:00:00' and `@timestamp` < '2026-01-08 00:00:00' | eval `resource.attributes.k8s.pod.name` = resource.attributes.`k8s.pod.name` | stats count() as n by span(`@timestamp`, 5m) as bucket, `resource.attributes.k8s.pod.name` | sort bucket, `resource.attributes.k8s.pod.name`"
+  }
+},
+{
+  "name": "q11-error-timeline-of-one-service-1",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source={{ logs_index | default('otel_third_party_logs') }} | where resource.attributes.`service.name` = 'recommendation' and severity.number >= 17 and `@timestamp` >= '2026-01-07 18:00:00' and `@timestamp` < '2026-01-08 00:00:00' | stats count() as errors by span(`@timestamp`, 1m) as minute | sort minute"
+  }
+},
+{
+  "name": "q12-log-volume-by-service-6-hour",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source={{ logs_index | default('otel_third_party_logs') }} | where `@timestamp` >= '2026-01-01 00:00:00' and `@timestamp` < '2026-01-08 00:00:00' | eval `resource.attributes.service.name` = resource.attributes.`service.name` | stats count() as n by span(`@timestamp`, 6h) as bucket, `resource.attributes.service.name` | sort bucket, `resource.attributes.service.name`"
+  }
+},
+{
+  "name": "q13-apdex-per-service-last-hour",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source={{ spans_index | default('otel_third_party_spans') }} | where (span_kind = 'Server' or span_kind = 'Consumer') and timestamp >= '2026-01-07 23:00:00' and timestamp < '2026-01-08 00:00:00' | eval satisfied = if(duration_ns <= 500000000, 1, 0), tolerating = if(duration_ns > 500000000 and duration_ns <= 2000000000, 1, 0) | stats count() as total, sum(satisfied) as s, sum(tolerating) as t by service_name | eval apdex = round((s + t * 0.5) / total, 4) | sort apdex, service_name"
+  }
+},
+{
+  "name": "q14-error-rate-by-service-version-for",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source={{ spans_index | default('otel_third_party_spans') }} | where service_name = 'frontend' and timestamp >= '2026-01-07 00:00:00' and timestamp < '2026-01-08 00:00:00' | eval is_err = if(status_code = 'Error', 1, 0), service_version = resource_attributes.`service.version` | stats count() as calls, sum(is_err) as errors by service_version | sort service_version"
+  }
+},
+{
+  "name": "q15-severity-class-per-service-per-day",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source={{ logs_index | default('otel_third_party_logs') }} | where `@timestamp` >= '2026-01-01 00:00:00' and `@timestamp` < '2026-01-08 00:00:00' | eval sev_class = floor((severity.number + 3) / 4) | eval `resource.attributes.service.name` = resource.attributes.`service.name` | stats count() as n by span(`@timestamp`, 1d) as day, `resource.attributes.service.name`, sev_class | sort day, `resource.attributes.service.name`, sev_class"
+  }
+},
+{
+  "name": "q16-daily-request-count-and-mean-duration",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source={{ spans_index | default('otel_third_party_spans') }} | where span_kind = 'Server' and timestamp >= '2026-01-01 00:00:00' and timestamp < '2026-01-08 00:00:00' | stats count() as n, avg(duration_ns) as mean_ns by span(timestamp, 1d) as day, service_name | sort day, service_name"
+  }
+},
+{
+  "name": "q17-total-and-error-log-count-over",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source={{ logs_index | default('otel_third_party_logs') }} | where `@timestamp` >= '2026-01-01 00:00:00' and `@timestamp` < '2026-01-08 00:00:00' | eval err = if(severity.number >= 17, 1, 0) | stats count() as total, sum(err) as errors"
+  }
+},
+{
+  "name": "q18-distinct-pods-in-the-window",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source = {{ logs_index | default('otel_third_party_logs') }} | where `@timestamp` >= '2026-01-07 23:45:00' and `@timestamp` <= '2026-01-08 00:00:00' | stats distinct_count_approx(resource.attributes.`k8s.pod.name`) as pods"
+  }
+},
+{
+  "name": "q19-p50-p95-p99-duration-by-service",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source={{ spans_index | default('otel_third_party_spans') }} | where timestamp >= '2026-01-07 23:00:00' and timestamp < '2026-01-08 00:00:00' | stats count() as n, percentile(duration_ns, 50) as p50, percentile(duration_ns, 95) as p95, percentile(duration_ns, 99) as p99 by service_name, span_name | sort service_name, span_name"
+  }
+},
+{
+  "name": "q20-distinct-traces-per-service-last-hour",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source={{ spans_index | default('otel_third_party_spans') }} | where timestamp >= '2026-01-07 23:00:00' and timestamp < '2026-01-08 00:00:00' | stats distinct_count_approx(trace_id) as traces by service_name | sort service_name"
+  }
+},
+{
+  "name": "q21-red-per-service-server-spans-15",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source={{ spans_index | default('otel_third_party_spans') }} | where span_kind = 'Server' and timestamp >= '2026-01-07 18:00:00' and timestamp < '2026-01-08 00:00:00' | eval is_err = if(status_code = 'Error', 1, 0) | stats count() as calls, sum(is_err) as errors, percentile(duration_ns, 95) as p95 by span(timestamp, 15m) as bucket, service_name | sort bucket, service_name"
+  }
+},
+{
+  "name": "q22-distinct-pods-with-errors-per-service",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source={{ logs_index | default('otel_third_party_logs') }} | where severity.number >= 17 and `@timestamp` >= '2026-01-07 00:00:00' and `@timestamp` < '2026-01-08 00:00:00' | eval `resource.attributes.service.name` = resource.attributes.`service.name` | stats distinct_count_approx(resource.attributes.`k8s.pod.name`) as pods by `resource.attributes.service.name` | sort `resource.attributes.service.name`"
+  }
+},
+{
+  "name": "q23-daily-distinct-traces-over-7-days",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source={{ spans_index | default('otel_third_party_spans') }} | where timestamp >= '2026-01-01 00:00:00' and timestamp < '2026-01-08 00:00:00' | stats distinct_count_approx(trace_id) as traces by span(timestamp, 1d) as day | sort day"
+  }
+},
+{
+  "name": "q24-hourly-p99-of-one-endpoint-over",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source={{ spans_index | default('otel_third_party_spans') }} | where service_name = 'frontend' and span_kind = 'Server' and span_attributes.`http.route` = '/api/products/[productId]/index' and timestamp >= '2026-01-01 00:00:00' and timestamp < '2026-01-08 00:00:00' | stats percentile(duration_ns, 99) as p99, count() as n by span(timestamp, 1h) as hour | sort hour"
+  }
+},
+{
+  "name": "q25-error-rate-per-namespace-error-test",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source = {{ logs_index | default('otel_third_party_logs') }} | where `@timestamp` >= '2026-01-07 23:45:00' and `@timestamp` <= '2026-01-08 00:00:00' | eval is_error = IF(LIKE(LOWER(body), '%\"level\":\"error\"%') OR LIKE(LOWER(body), '%\"log\\_level\":\"error\"%'), 1, 0) | eval `resource.attributes.k8s.namespace.name` = resource.attributes.`k8s.namespace.name` | stats count() as total, sum(is_error) as errors by `resource.attributes.k8s.namespace.name` | eval error_rate = errors * 100.0 / total | sort - error_rate | head 10"
+  }
+},
+{
+  "name": "q26-count-of-a-full-text-term",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source={{ logs_index | default('otel_third_party_logs') }} | where `@timestamp` >= '2026-01-07 23:00:00' and `@timestamp` < '2026-01-08 00:00:00' and match(body, 'xjs5mgz8g') | stats count() as hits"
+  }
+},
+{
+  "name": "q27-newest-100-logs-with-a-common",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source={{ logs_index | default('otel_third_party_logs') }} | where match_phrase(body, 'method=GET') and `@timestamp` >= '2026-01-07 14:00:00' and `@timestamp` < '2026-01-08 00:00:00' | sort - `@timestamp` | head 100"
+  }
+},
+{
+  "name": "q28-newest-100-logs-matching-a-phrase",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source={{ logs_index | default('otel_third_party_logs') }} | where `@timestamp` >= '2026-01-07 00:00:00' and `@timestamp` < '2026-01-08 00:00:00' and match_phrase(body, 'vznvs4j5y mwxqn6k2s') | sort - `@timestamp` | head 100 | fields `@timestamp`, resource.attributes.`service.name`, severity.text, body"
+  }
+},
+{
+  "name": "q29-full-text-term-in-one-service",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source={{ logs_index | default('otel_third_party_logs') }} | where resource.attributes.`service.name` = 'product-catalog' and `@timestamp` >= '2026-01-07 00:00:00' and `@timestamp` < '2026-01-08 00:00:00' and match(body, 'z66w2k7wy') | stats count() as n by span(`@timestamp`, 5m) as bucket | sort bucket"
+  }
+},
+{
+  "name": "q30-wildcard-like-match-on-body-count",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source={{ logs_index | default('otel_third_party_logs') }} | where `@timestamp` >= '2026-01-07 00:00:00' and `@timestamp` < '2026-01-08 00:00:00' and like(body, '%hj8sttqq%') | eval `resource.attributes.service.name` = resource.attributes.`service.name` | stats count() as n by `resource.attributes.service.name` | sort `resource.attributes.service.name`"
+  }
+},
+{
+  "name": "q31-regular-expression-on-body-count-last",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source={{ logs_index | default('otel_third_party_logs') }} | where `@timestamp` >= '2026-01-07 00:00:00' and `@timestamp` < '2026-01-08 00:00:00' | regex body='w85v9qhvv' | stats count() as n"
+  }
+},
+{
+  "name": "q32-newest-100-logs-with-an-ilike",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source={{ logs_index | default('otel_third_party_logs') }} | where ilike(body, '%gx4hxt3k%') and `@timestamp` >= '2026-01-01 00:00:00' and `@timestamp` < '2026-01-08 00:00:00' | eval ts = `@timestamp` | sort - ts | head 100 | fields ts, resource.attributes.`service.name`, severity.text, body"
+  }
+},
+{
+  "name": "q44-count-of-logs-containing-every-one",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source={{ logs_index | default('otel_third_party_logs') }} | where `@timestamp` >= '2026-01-07 23:00:00' and `@timestamp` < '2026-01-08 00:00:00' and match(body, 't5kwpwygp vyrgz9qg2', operator='AND') | stats count() as hits"
+  }
+},
+{
+  "name": "q33-error-logs-with-the-first-word",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source = {{ logs_index | default('otel_third_party_logs') }} | where `@timestamp` >= '2026-01-07 23:45:00' and `@timestamp` <= '2026-01-08 00:00:00' and severity.text = 'ERROR' | rex field=body '(?<w>\\w+)' | head 10"
+  }
+},
+{
+  "name": "q34-error-logs-grouped-by-first-word",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source = {{ logs_index | default('otel_third_party_logs') }} | where `@timestamp` >= '2026-01-07 23:45:00' and `@timestamp` <= '2026-01-08 00:00:00' and severity.text = 'ERROR' | rex field=body '(?<w>\\w+)' | stats count() by w"
+  }
+},
+{
+  "name": "q35-access-log-status-per-minute-in",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source = {{ logs_index | default('otel_third_party_logs') }} resource.attributes.cloud.region=us-east-* | where `@timestamp` >= '2026-01-07 23:45:00' and `@timestamp` <= '2026-01-08 00:00:00' | rex field=body \"logtype=(?<logtype>[^\\s]+)\" | rex field=body \"http_status=(?<httpstatus>\\d+)\" | rex field=body \"uri=\\\"(?<uri>[^\\\"]+)\\\"\" | rex field=body \"user_agent=\\\"(?<useragent>[^\\\"]+)\\\"\" | where LIKE(logtype, 'ws:access') | stats count() as cnt by httpstatus, span(`@timestamp`, 1m)"
+  }
+},
+{
+  "name": "q36-count-by-log-level-parsed-from",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source = {{ logs_index | default('otel_third_party_logs') }} | where `@timestamp` >= '2026-01-07 23:45:00' and `@timestamp` <= '2026-01-08 00:00:00' | spath input=body path=LOG_LEVEL output=LOG_LEVEL | stats count() as cnt by LOG_LEVEL"
+  }
+},
+{
+  "name": "q37-log-patterns-for-a-service",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source={{ logs_index | default('otel_third_party_logs') }} | where resource.attributes.`service.name` = 'cart' and isnotnull(body) and not like(body, '%ValkeyCartStore%') and `@timestamp` >= '2026-01-01 00:00:00' and `@timestamp` < '2026-01-08 00:00:00' | patterns body | stats count() as n by patterns_field | sort - n | head 20"
+  }
+},
+{
+  "name": "q38-envoy-latency-parse",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source = {{ logs_index | default('otel_third_party_logs') }} | where resource.attributes.`service.name` = 'frontend-proxy' and `@timestamp` >= '2026-01-01 00:00:00' and `@timestamp` < '2026-01-08 00:00:00' | parse body '^logtype=ws:access http_status=\\d+ method=(?<method>\\S+) uri=\"(?<path>[^\"?]+)[^\"]*\" bytes=\\d+ duration_ms=(?<dur>\\d+)[\\s\\S]*' | where method != '' | eval d = cast(dur as int) | stats count() as n, avg(d) as avg_ms, percentile(d, 95) as p95_ms, max(d) as max_ms by method, path | sort - n, method, path | head 20"
+  }
+},
+{
+  "name": "q39-one-error-log-per-pod-any",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source = {{ logs_index | default('otel_third_party_logs') }} | where `@timestamp` >= '2026-01-07 23:45:00' and `@timestamp` <= '2026-01-08 00:00:00' and severity.text = 'ERROR' | dedup resource.attributes.`k8s.pod.name` | head 10"
+  }
+},
+{
+  "name": "q40-busiest-pods-above-1-000-logs",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source = {{ logs_index | default('otel_third_party_logs') }} | where `@timestamp` >= '2026-01-07 23:45:00' and `@timestamp` <= '2026-01-08 00:00:00' | eventstats count() as pod_total by resource.attributes.`k8s.pod.name` | where pod_total > 1000 | dedup resource.attributes.`k8s.pod.name` | sort - pod_total | head 10 | fields `@timestamp`, traceId, spanId, severity.text, severity.number, resource.attributes.`service.name`, resource.attributes.`k8s.namespace.name`, resource.attributes.`k8s.pod.name`, resource.attributes.`cloud.region`, body, pod_total"
+  }
+},
+{
+  "name": "q41-slow-operations-eventstats",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source={{ spans_index | default('otel_third_party_spans') }} | where service_name = 'frontend' and span_kind = 'Server' and timestamp >= '2026-01-01 00:00:00' and timestamp < '2026-01-08 00:00:00' | eval affected = if(duration_ns > 100000000, 1, 0) | stats count() as total, sum(affected) as affected by span_name | eventstats sum(total) as all_total, sum(affected) as all_affected | eval rate = round(cast(affected as double) / total, 4), overall_rate = round(cast(all_affected as double) / all_total, 4) | where total >= 20 | sort - rate | head 20"
+  }
+},
+{
+  "name": "q42-service-dependency-call-counts-child-to",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source={{ spans_index | default('otel_third_party_spans') }} | where timestamp >= '2026-01-07 23:00:00' and timestamp < '2026-01-08 00:00:00' | join left = c right = p ON c.parent_span_id = p.span_id AND c.trace_id = p.trace_id [ source={{ spans_index | default('otel_third_party_spans') }} | where timestamp >= '2026-01-07 23:00:00' and timestamp < '2026-01-08 00:00:00' ] | where c.service_name != p.service_name | stats count() as calls by p.service_name, c.service_name | sort p.service_name, c.service_name"
+  }
+},
+{
+  "name": "q43-error-logs-inside-checkout-requests-by",
+  "operation-type": "raw-request",
+  "path": "/_plugins/_ppl",
+  "method": "POST",
+  "body": {
+    "query": "source={{ logs_index | default('otel_third_party_logs') }} | where severity.number >= 17 and `@timestamp` >= '2026-01-07 23:00:00' and `@timestamp` < '2026-01-08 00:00:00' and traceId != '' | join left = l right = s ON l.traceId = s.trace_id [ source={{ spans_index | default('otel_third_party_spans') }} | where service_name = 'frontend' and span_kind = 'Server' and span_attributes.`http.route` = '/api/checkout' and timestamp >= '2026-01-07 22:55:00' and timestamp < '2026-01-08 00:00:00' ] | eval `l.resource.attributes.service.name` = l.resource.attributes.`service.name` | stats count() as error_logs, distinct_count_approx(l.traceId) as traces by `l.resource.attributes.service.name` | sort - error_logs, `l.resource.attributes.service.name`"
+  }
+}

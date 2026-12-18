@@ -1,0 +1,9 @@
+The OSB otel_third_party workload includes the following third-party software:
+
+** observability-benchmark (https://github.com/Bit-Quill/observability-benchmark)
+   Data generator, index mappings and queries. Licensed under the Apache License, Version 2.0.
+
+** OpenTelemetry Demo (https://github.com/open-telemetry/opentelemetry-demo)
+   Source telemetry the data is generated from. Licensed under the Apache License, Version 2.0.
+
+Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
